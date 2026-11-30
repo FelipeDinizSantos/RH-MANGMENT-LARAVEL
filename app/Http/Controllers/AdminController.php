@@ -24,6 +24,8 @@ class AdminController extends Controller
                 return $colaborator->details->salary;
             });
 
+        $data['total_salary'] = 'R$ ' . number_format($data['total_salary'], 2, '.', ',');
+
         $data['qtd_colaborators_per_department'] = User::with('department')
             ->get()
             ->groupBy('department_id')
@@ -46,6 +48,13 @@ class AdminController extends Controller
                 ];
             });
 
-        return view('home');
+        $data['total_salary_per_department'] = $data['total_salary_per_department']->map(function ($department) {
+            return [
+                'department' => $department['department'],
+                'total' => 'R$ ' . number_format($department['total'], 2, '.')
+            ];
+        });
+
+        return view('home')->with('data', $data);
     }
 }
