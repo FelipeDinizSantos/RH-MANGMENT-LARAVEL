@@ -13,8 +13,19 @@ class User extends AuthUser
 {
     use Notifiable, SoftDeletes;
 
+    protected $fillable = [
+        'department_id',
+        'name',
+        'email',
+        'email_verified_at',
+        'password',
+        'confirmation_token',
+        'role',
+        'permissions',
+    ];
+
     protected $casts = [
-        'permissions' => 'array'
+        'permissions' => 'array',
     ];
 
     public function department(): BelongsTo
@@ -27,7 +38,7 @@ class User extends AuthUser
         return $this->hasOne(UserDetail::class);
     }
 
-    public function getAtivoAttribute() 
+    public function getAtivoAttribute()
     {
         if ($this->email_verified_at) return true;
         return false;
