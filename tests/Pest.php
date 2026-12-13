@@ -1,7 +1,57 @@
 <?php
 
+use App\Models\Department;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use App\Models\User;
+
+function criarUsuarioAdmin()
+{
+    return User::create([
+        'department_id' => 1,   // Administração
+        'name' => 'Administrador',
+        'email' => 'admin@rhmangnt.com',
+        'email_verified_at' => now(),
+        'password' => bcrypt('123'),
+        'role' => 'admin',
+        'permissions' => json_encode(['admin']),
+    ]);
+}
+
+function criarUsuarioRH()
+{
+    return User::create([
+        'department_id' => 2,
+        'name' => 'Colaborador RH',
+        'email' => 'rh1@rhmangnt.com',
+        'email_verified_at' => now(),
+        'password' => bcrypt('123'),
+        'role' => 'rh',
+        'permissions' => json_encode(['rh']),
+    ]);
+}
+
+function criarUsuarioColaborador()
+{
+    return User::create([
+        'department_id' => 3,
+        'name' => 'Colaborador',
+        'email' => 'worker1@rhmangnt.com',
+        'email_verified_at' => now(),
+        'password' => bcrypt('123'),
+        'role' => 'colaborator',
+        'permissions' => json_encode(['colaborator']),
+    ]);
+}
+
+function criarDepartamento(string $nome) 
+{
+    Department::insert([
+        'name' => $nome,
+        'created_at' => now(),
+        'updated_at' => now()
+    ]);
+}
 
 /*
 |--------------------------------------------------------------------------
